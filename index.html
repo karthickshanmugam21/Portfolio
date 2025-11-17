@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Karthick Shanmugam — Portfolio</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+
+<style>
+  :root{
+    --page-bg:#ffffff;
+    --text:#0b0b0b;
+    --muted:#495057;
+    --brand-blue:#0b72ff;
+    --card-blue:#cfe4ff;
+    --card-border:#b6d6ff;
+    --glass: rgba(11,114,255,0.06);
+    --radius:12px;
+    --shadow: 0 10px 30px rgba(11,114,255,0.08);
+  }
+
+  /* Reset */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background:var(--page-bg);
+    color:var(--text);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* Header / Nav */
+  header{
+    position:sticky;top:0;z-index:1000;
+    backdrop-filter: blur(6px);
+    background: rgba(255,255,255,0.9);
+    border-bottom:1px solid #e6eefc;
+  }
+  .container{max-width:1100px;margin:0 auto;padding:0 20px;}
+  .nav-wrap{height:72px;display:flex;align-items:center;justify-content:space-between;}
+  .brand{display:flex;flex-direction:column}
+  .brand .title{font-weight:700;color:var(--brand-blue);font-size:18px;letter-spacing:.3px}
+  .brand .sub{font-size:12px;color:var(--muted)}
+
+  nav{display:flex;gap:10px;align-items:center}
+  .nav-btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:10px 14px;border-radius:10px;border:1px solid var(--card-border);
+    background:var(--card-blue);color:var(--text);font-weight:600;
+    text-decoration:none;font-size:14px;cursor:pointer;transition:transform .18s,box-shadow .18s;
+  }
+  .nav-btn:focus{outline:3px solid rgba(11,114,255,0.15);outline-offset:2px}
+  .nav-btn:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+
+  .cta{
+    padding:10px 14px;border-radius:12px;background:var(--brand-blue);color:#fff;font-weight:700;
+    border:none;cursor:pointer;box-shadow:0 8px 22px rgba(11,114,255,0.18);
+  }
+  .cta:focus{outline:3px solid rgba(11,114,255,0.18);outline-offset:2px}
+
+  main{padding:36px 0 120px}
+
+  /* HERO */
+  .hero{display:grid;grid-template-columns:1fr;gap:18px;align-items:center;padding:36px 0}
+  .hero-card{background:var(--card-blue);border:1px solid var(--card-border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .hero h1{font-size:34px;margin-bottom:6px;}
+  .hero h2{font-size:16px;color:var(--muted);margin-bottom:12px}
+  .hero p{color:var(--text);max-width:820px}
+
+  .hero-actions{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap}
+  .btn-outline{padding:10px 14px;border-radius:10px;border:1px solid var(--brand-blue);background:transparent;color:var(--brand-blue);font-weight:700;cursor:pointer}
+  .btn-primary{padding:10px 14px;border-radius:10px;background:var(--brand-blue);color:#fff;border:none;cursor:pointer;font-weight:700}
+
+  /* Sections */
+  section{padding:32px 0}
+  .section-title{font-size:22px;color:var(--brand-blue);margin-bottom:12px;font-weight:700}
+
+  /* Cards layout */
+  .card{background:var(--card-blue);border:1px solid var(--card-border);border-radius:12px;padding:18px;box-shadow:0 8px 20px rgba(11,114,255,0.04);}
+
+  /* Impact cards grid */
+  .impact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:12px}
+  .impact-card{background:#fff;border-radius:10px;padding:18px;border:1px solid #e7f0ff;cursor:pointer;transition:transform .18s,box-shadow .18s,opacity .3s}
+  .impact-card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(11,114,255,0.06)}
+  .impact-card h4{margin-bottom:8px;font-size:16px}
+  .impact-card p{color:var(--muted);font-size:14px}
+
+  /* Certifications */
+  .cert-grid{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+  .cert-pill{background:#fff;border:1px dashed #dbeefe;color:var(--text);padding:10px 14px;border-radius:999px;font-weight:700}
+
+  /* Contact form */
+  .contact-panel{max-width:760px;margin:12px auto;padding:18px;border-radius:12px;border:1px solid #e8f2ff;background:#fff}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #dbeefe;font-size:14px}
+  textarea{min-height:120px;resize:vertical}
+  .form-row{margin-bottom:10px}
+  .form-actions{display:flex;gap:12px;align-items:center;justify-content:flex-start;margin-top:8px}
+  .msg{font-size:14px;color:var(--muted)}
+
+  /* Modal (case study) */
+  .modal-backdrop{position:fixed;inset:0;background:rgba(11,21,40,0.6);display:none;align-items:center;justify-content:center;z-index:2000}
+  .modal-backdrop.show{display:flex}
+  .modal{background:#fff;border-radius:12px;padding:22px;max-width:760px;width:92%;box-shadow:0 26px 60px rgba(11,114,255,0.12)}
+  .modal h3{margin-bottom:8px;color:var(--brand-blue)}
+  .modal p{color:var(--muted)}
+  .modal-close{position:absolute;right:18px;top:14px;border:none;background:transparent;font-size:18px;cursor:pointer}
+
+  /* small helpers */
+  .muted{color:var(--muted)}
+  .center{text-align:center}
+
+  /* reveal animation helper */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* Responsive */
+  @media (max-width:880px){
+    .hero{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .nav-btn{padding:8px 10px;font-size:13px}
+    .hero h1{font-size:24px}
+    .section-title{font-size:18px}
+  }
+</style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-wrap" role="banner">
+      <div class="brand" aria-hidden="false">
+        <div class="title">Karthick</div>
+        <div class="sub">Business Analyst Manager</div>
+      </div>
+
+      <nav aria-label="primary navigation">
+        <a class="nav-btn" href="#about">About</a>
+        <a class="nav-btn" href="#impact">Impact</a>
+        <a class="nav-btn" href="#certifications">Certifications</a>
+        <button class="nav-btn nav-contact" id="navContactBtn">Contact</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    <!-- HERO -->
+    <section id="about" class="hero" aria-labelledby="hero-title">
+      <div class="hero-card card reveal" tabindex="-1">
+        <h1 id="hero-title">Karthick Shanmugam</h1>
+        <h2>Driving SCM knowledge into product strategy & delivery</h2>
+        <p>I bring practical supply-chain expertise into product development — translating operational constraints into clear requirements, reducing rework, and improving delivery predictability.</p>
+
+        <div class="hero-actions" style="margin-top:14px">
+          <a class="btn-outline" href="#impact">See Impact</a>
+          <button class="btn-primary" id="openContact">Contact Me</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACT -->
+    <section id="impact" class="reveal" aria-labelledby="impact-title">
+      <span id="impact-title" class="section-title">How SCM Expertise Strengthens My BAM Role</span>
+
+      <div class="impact-grid" role="list">
+        <div class="impact-card" role="listitem" tabindex="0" data-title="Operationally-grounded Requirements" data-body="Convert real-world process steps into unambiguous user stories so engineering builds the right thing the first time.">
+          <h4>Operationally-grounded Requirements</h4>
+          <p class="muted">Translate shopfloor steps into acceptance criteria and testable stories.</p>
+        </div>
+
+        <div class="impact-card" role="listitem" tabindex="0" data-title="Bottleneck → Feature" data-body="Identify recurring bottlenecks and design product features (tracking, alerts, SLA automation) that remove them.">
+          <h4>Bottleneck → Feature</h4>
+          <p class="muted">Design features that directly eliminate operational pain.</p>
+        </div>
+
+        <div class="impact-card" role="listitem" tabindex="0" data-title="Vendor & Procurement Logic" data-body="Design procurement workflows & vendor integrations that reduce lead-time and manual handoffs.">
+          <h4>Vendor & Procurement Logic</h4>
+          <p class="muted">Structure integrations for faster procurement cycles.</p>
+        </div>
+
+        <div class="impact-card" role="listitem" tabindex="0" data-title="Data-driven Prioritization" data-body="Use SCM metrics (cycle-time, fill-rate, OTIF) to prioritize features that move the most business value.">
+          <h4>Data-driven Prioritization</h4>
+          <p class="muted">Prioritize by measurable operational impact.</p>
+        </div>
+
+        <div class="impact-card" role="listitem" tabindex="0" data-title="Reduce Rework & Improve Velocity" data-body="Clarify edge cases and acceptance criteria early to reduce rework and improve sprint predictability.">
+          <h4>Reduce Rework & Improve Velocity</h4>
+          <p class="muted">Less rework, more reliable releases.</p>
+        </div>
+
+        <div class="impact-card" role="listitem" tabindex="0" data-title="Operations' Voice in Product" data-body="Represent operations in roadmap discussions to ensure product features solve real business-critical problems.">
+          <h4>Operations' Voice in Product</h4>
+          <p class="muted">Bring operational feasibility to product decisions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications" class="reveal" aria-labelledby="certs-title">
+      <span id="certs-title" class="section-title">Certifications</span>
+
+      <div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <div class="cert-pill">Green Belt — Six Sigma</div>
+        <div class="cert-pill">Level 2 — NDT</div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal" aria-labelledby="contact-title">
+      <span id="contact-title" class="section-title">Contact</span>
+
+      <div class="contact-panel card" id="contactPanel" role="region" aria-label="Contact panel">
+        <form id="contactForm" novalidate>
+          <div class="contact-grid">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" required placeholder="Your name">
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required placeholder="you@example.com">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="subject">Subject</label>
+            <input id="subject" name="subject" required placeholder="Subject">
+          </div>
+
+          <div class="form-row">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required placeholder="Write a short message..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Send Message</button>
+            <button type="button" class="btn-outline" id="mailtoBtn">Open in Email</button>
+            <div class="msg" id="formMsg" role="status" aria-live="polite" style="margin-left:12px"></div>
+          </div>
+        </form>
+
+        <hr style="border:none;border-top:1px solid #eef6ff;margin:16px 0">
+
+        <div class="center muted" style="font-size:15px">
+          <div>📞 <a href="tel:+919876543210" style="color:var(--brand-blue);text-decoration:none;font-weight:700">+91 98765 43210</a></div>
+          <div style="margin-top:6px">📧 <a href="mailto:karthickshanmugam93@gmail.com" style="color:var(--brand-blue);text-decoration:none;font-weight:700">karthickshanmugam93@gmail.com</a></div>
+          <div style="margin-top:6px">🔗 <a href="https://www.linkedin.com/in/karthick-shanmugam-68127b112" target="_blank" style="color:var(--brand-blue);text-decoration:none;font-weight:700">Karthick Shanmugam</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modalBackdrop" class="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <h3 id="modalTitle"></h3>
+      <p id="modalBody" class="muted"></p>
+    </div>
+  </div>
+
+<script>
+  // Smooth reveal using IntersectionObserver
+  (function(){
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          e.target.classList.add('reveal-visible'); // legacy safe
+          e.target.classList.add('in-view');
+          if(e.target.classList.contains('impact-card') || e.target.classList.contains('cert')) {
+            e.target.classList.add('in-view');
+          }
+          e.target.classList.remove('reveal');
+          obs.unobserve(e.target);
+        }
+      });
+    }, {threshold:0.12});
+
+    document.querySelectorAll('.reveal, .impact-card, .cert').forEach(el => {
+      el.classList.add('reveal'); // ensure base state
+      io.observe(el);
+    });
+  })();
+
+  // Modal behavior for impact cards
+  (function(){
+    const modal = document.getElementById('modalBackdrop');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalClose = document.getElementById('modalClose');
+
+    function openModal(title, body) {
+      modalTitle.textContent = title;
+      modalBody.textContent = body;
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+      modalClose.focus();
+    }
+    function closeModal(){
+      modal.classList.remove('show');
+      modal.setAttribute('aria-hidden','true');
+      document.body.style.overflow = '';
+    }
+
+    // attach events
+    document.querySelectorAll('.impact-card').forEach(card=>{
+      card.addEventListener('click', ()=>{
+        openModal(card.dataset.title, card.dataset.body);
+      });
+      card.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(card.dataset.title, card.dataset.body); }
+      });
+    });
+
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+  })();
+
+  // Contact form handling (client-side only)
+  (function(){
+    const form = document.getElementById('contactForm');
+    const msg = document.getElementById('formMsg');
+    const mailtoBtn = document.getElementById('mailtoBtn');
+    const navContactBtn = document.getElementById('navContactBtn');
+    const openContact = document.getElementById('openContact');
+
+    // scroll to contact from header CTA
+    if(navContactBtn) navContactBtn.addEventListener('click', ()=> document.getElementById('contact').scrollIntoView({behavior:'smooth'}));
+    if(openContact) openContact.addEventListener('click', ()=> document.getElementById('contact').scrollIntoView({behavior:'smooth'}));
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      msg.textContent = '';
+      const data = new FormData(form);
+      const name = (data.get('name')||'').trim();
+      const email = (data.get('email')||'').trim();
+      const subject = (data.get('subject')||'').trim();
+      const message = (data.get('message')||'').trim();
+
+      // simple validation
+      if(!name || !email || !subject || !message){
+        msg.textContent = 'Please fill all fields.';
+        msg.style.color = 'crimson';
+        return;
+      }
+      // email pattern
+      const emailPat = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+      if(!emailPat.test(email)){
+        msg.textContent = 'Please enter a valid email.';
+        msg.style.color = 'crimson';
+        return;
+      }
+
+      // Simulate sending — here we offer mailto fallback
+      msg.style.color = 'green';
+      msg.textContent = 'Ready to send — opening your email client...';
+      const body = encodeURIComponent(`Name: ${name}\\nEmail: ${email}\\n\\n${message}`);
+      const mailto = `mailto:karthickshanmugam93@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+      setTimeout(()=>{ window.location.href = mailto }, 700);
+    });
+
+    mailtoBtn.addEventListener('click', ()=>{
+      const name = document.getElementById('name').value.trim() || 'Name';
+      const subject = document.getElementById('subject').value.trim() || 'Message';
+      const message = document.getElementById('message').value.trim() || '';
+      const body = encodeURIComponent(`From: ${name}\\n\\n${message}`);
+      window.location.href = `mailto:karthickshanmugam93@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+    });
+  })();
+</script>
+
+</body>
+</html>
